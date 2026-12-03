@@ -1,0 +1,6 @@
+{
+  "name": "Mountain Guard Maps",
+  "description": "Navigate smarter. Stay alert. Interactive mountain-road navigation, vehicle speed simulation, AQI monitoring, and blind-turn Arduino sensor dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-primary: #f1f5f9;
+    --bg-secondary: #e2e8f0;
+    --bg-card: #ffffff;
+    --bg-elevated: #f8fafc;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-subtle: rgba(15, 23, 42, 0.1);
+    --accent-mint: #0d9488;
+    --accent-sky: #0284c7;
+    --accent-amber: #d97706;
+    --accent-danger: #dc2626;
+  }
+
+  .dark {
+    --bg-primary: #08111b;
+    --bg-secondary: #0d1925;
+    --bg-card: #111f2d;
+    --bg-elevated: #172838;
+    --text-primary: #f2f6fa;
+    --text-secondary: #91a4b7;
+    --border-subtle: rgba(145, 164, 183, 0.14);
+    --accent-mint: #55e6b0;
+    --accent-sky: #54b8ff;
+    --accent-amber: #f4b740;
+    --accent-danger: #ff5c67;
+  }
+
+  html {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Leaflet Dark & Custom Controls Integration */
+.leaflet-container {
+  background-color: var(--bg-secondary);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.35);
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+}
+
+.leaflet-popup-close-button {
+  color: var(--text-secondary) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(8, 17, 27, 0.72) !important;
+  color: #91a4b7 !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 6px;
+}
+
+.leaflet-control-attribution a {
+  color: #54b8ff !important;
+}
+
+/* Custom Range Slider */
+input[type="range"].mg-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(145, 164, 183, 0.22);
+  outline: none;
+}
+
+input[type="range"].mg-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #55e6b0;
+  border: 2px solid #08111b;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].mg-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].mg-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #55e6b0;
+  border: 2px solid #08111b;
+  cursor: pointer;
+}
+
+@keyframes sensorRingPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+.sensor-warning-ring {
+  animation: sensorRingPulse 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sensor-warning-ring {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
